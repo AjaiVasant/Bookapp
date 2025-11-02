@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Book Registry</title>
+  <style>
+    body { font-family: Arial; margin: 40px; background: #f4f4f4; }
+    h1 { text-align: center; color: #333; }
+    form { text-align: center; margin-bottom: 20px; }
+    input, button { padding: 10px; margin: 5px; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+  <h1>📚 My Book Registry</h1>
+
+  <form id="bookForm">
+    <input type="text" id="title" placeholder="Book Title" required />
+    <input type="text" id="author" placeholder="Author" required />
+    <input type="number" id="price" placeholder="Price" required />
+    <button type="submit">Add Book</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody id="bookList"></tbody>
+  </table>
+
+  <script>
+    // Load saved books from local storage
+    let books = JSON.parse(localStorage.getItem("books")) || [];
+
+    function displayBooks() {
+      const tbody = document.getElementById("bookList");
+      tbody.innerHTML = "";
+      books.forEach((b, i) => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${b.title}</td>
+            <td>${b.author}</td>
+            <td>₹${b.price}</td>
+          </tr>`;
+      });
+    }
+
+    document.getElementById("bookForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("title").value;
+      const author = document.getElementById("author").value;
+      const price = document.getElementById("price").value;
+
+      books.push({ title, author, price });
+      localStorage.setItem("books", JSON.stringify(books));
+
+      e.target.reset();
+      displayBooks();
+    });
+
+    displayBooks();
+  </script>
+</body>
+</html>
